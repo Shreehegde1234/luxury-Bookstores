@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
 import User from './models/User.js';
 import Book from './models/Book.js';
+import Announcement from './models/Announcement.js';
 import connectDB from './config/db.js';
 
 dotenv.config();
@@ -163,6 +164,23 @@ const seedData = async () => {
     ];
 
     await Book.insertMany(books);
+
+    // Seed Announcements
+    await Announcement.deleteMany();
+    const announcements = [
+      {
+        title: 'Spring Collection',
+        message: 'Experience our new spring collection of rare poetry and first editions.',
+        isActive: true,
+      },
+      {
+        title: 'Free Shipping',
+        message: 'Complimentary white-glove delivery on all orders over $5000.',
+        isActive: true,
+      }
+    ];
+    await Announcement.insertMany(announcements);
+
     console.log('Data Seeded Successfully');
     process.exit();
   } catch (error) {
